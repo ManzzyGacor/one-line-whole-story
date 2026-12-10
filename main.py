@@ -29,6 +29,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY)
+    # Read-back verification: confirm the file holds exactly the story.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == STORY, "read-back mismatch in /output/entry.txt"
+    print(f"Verified {len(written)} characters in /output/entry.txt")
     print(f"Wrote {len(STORY)} characters to /output/entry.txt")
 
 
